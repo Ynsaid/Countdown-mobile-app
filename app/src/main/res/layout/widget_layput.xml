@@ -6,7 +6,6 @@
     android:background="@color/white">
 
     <TextView
-        android:id="@+id/widget_event_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Event Name"
@@ -14,7 +13,6 @@
         android:textColor="@color/black" />
 
     <TextView
-        android:id="@+id/widget_event_date"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Event Date"
