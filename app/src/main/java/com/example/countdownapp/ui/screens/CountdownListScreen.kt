@@ -1,5 +1,7 @@
 package com.example.countdownapp.ui.screens
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,6 +27,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CountdownListScreen(
@@ -87,6 +90,7 @@ fun CountdownListScreen(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun EventCard(event: Event, onArchive: () -> Unit, onDelete: () -> Unit) {
     val daysRemaining = calculateDaysRemaining(event.date)
@@ -133,12 +137,13 @@ fun EventCard(event: Event, onArchive: () -> Unit, onDelete: () -> Unit) {
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 fun calculateDaysRemaining(dateStr: String): Long {
     return try {
         val target = LocalDate.parse(dateStr, DateTimeFormatter.ISO_LOCAL_DATE)
         val today = LocalDate.now()
         ChronoUnit.DAYS.between(today, target)
-    } catch (e: Exception) {
+    } catch (_: Exception) {
         0L
     }
 }
