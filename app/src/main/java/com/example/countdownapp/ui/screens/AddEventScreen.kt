@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,7 +25,7 @@ fun AddEventScreen(viewModel: MainViewModel, onBack: () -> Unit) {
     var name by remember { mutableStateOf("") }
     var date by remember { mutableStateOf(LocalDate.now().plusDays(7).toString()) }
     var emoji by remember { mutableStateOf("🎉") }
-    var selectedColor by remember { mutableStateOf(0xFF6200EE) }
+    var selectedColor by remember { mutableLongStateOf(0xFF6200EE) }
 
     val colors = listOf(
         0xFF6200EE, 0xFF3F51B5, 0xFF009688, 0xFF4CAF50,
@@ -39,7 +39,7 @@ fun AddEventScreen(viewModel: MainViewModel, onBack: () -> Unit) {
                 title = { Text("Add Countdown Event") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 }
             )
